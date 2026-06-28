@@ -18,7 +18,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use tokio::time::{sleep, Duration};
 
 /// 출석 체크 대상 역할명
-const TARGET_ROLE_NAME: &str = "blog_study";
+const TARGET_ROLE_NAME: &str = "blog";
 
 struct Handler {
     target_guild: GuildId,
