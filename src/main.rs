@@ -213,9 +213,10 @@ async fn run_weekly_task(ctx: Context, guild_id: GuildId, channel_id: ChannelId)
         // 2) 이번 주에 사용할 새 스레드를 생성한다.
         let scheduled_week_start_kst = next_run_kst.date_naive();
         let next_week = scheduled_week_start_kst + ChronoDuration::days(6);
-        // 스레드 제목: "블로그\nMM/DD - MM/DD"
+        // 스레드 제목: "블로그 MM/DD - MM/DD"
+        // (Discord는 채널·스레드 이름에서 줄바꿈을 제거하므로 공백으로 구분한다)
         let thread_name = format!(
-            "블로그\n{} - {}",
+            "블로그 {} - {}",
             scheduled_week_start_kst.format("%m/%d"),
             next_week.format("%m/%d")
         );
