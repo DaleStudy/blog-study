@@ -1,0 +1,20 @@
+{
+  "name": "blog-study-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+
+  // 매주 월요일 00:00 UTC = 09:00 KST 에 scheduled() 핸들러 실행.
+  // (Cloudflare Cron 은 UTC 기준 / 요일은 1=일요일이라 약어 MON 권장)
+  "triggers": {
+    "crons": ["0 0 * * MON"],
+  },
+
+  // 비밀이 아닌 "대상 지정값". DISCORD_TOKEN 은 secret 으로 별도 주입한다.
+  // ※ 아래는 Dale's test server 기준값 — 운영 서버로 바꿔서 사용하세요.
+  "vars": {
+    "TARGET_GUILD_ID": "767386672525606923",
+    "TARGET_CHANNEL_ID": "767386672525606926",
+    "TARGET_FORUM_CHANNEL_ID": "1529632427109126284", // #블로그글-공유-테스트 (운영: 블로그글-공유📝 포럼 ID)
+    "TARGET_ROLE_NAME": "blog",
+  },
+}
